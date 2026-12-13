@@ -18,12 +18,18 @@ include_directories(
 add_executable(imu_driver src/imu_driver.cpp src/logger.cpp)
 target_link_libraries(imu_driver ${opensw_LIBRARIES})
 set_property(TARGET imu_driver PROPERTY CXX_STANDARD 17)
-ament_target_dependencies(imu_driver hatchbed_common rclcpp sensor_msgs)
+target_link_libraries(imu_driver
+  ${hatchbed_common_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS})
 
 add_executable(laser_driver src/laser_driver.cpp src/logger.cpp)
 target_link_libraries(laser_driver ${opensw_LIBRARIES})
 set_property(TARGET laser_driver PROPERTY CXX_STANDARD 17)
-ament_target_dependencies(laser_driver hatchbed_common rclcpp sensor_msgs)
+target_link_libraries(laser_driver
+  ${hatchbed_common_TARGETS}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS})
 
 install(
   TARGETS 
